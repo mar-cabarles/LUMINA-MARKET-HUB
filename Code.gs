@@ -1,8 +1,19 @@
+// 1. PASTE YOUR GOOGLE SHEET ID HERE (from https://docs.google.com/spreadsheets/d/YOUR_ID/edit)
+const SHEET_ID = "1FP5tY-Cor2njIFu5LxuNKyLso3R05sCflX34ae5UBtsE";
+
+function getDB() {
+  return SHEET_ID && SHEET_ID !== "PASTE_YOUR_GOOGLE_SHEET_ID_HERE"
+    ? SpreadsheetApp.openById(SHEET_ID)
+    : SpreadsheetApp.getActiveSpreadsheet();
+}
+
 function doGet(e) {
+  const ss = getDB();
   return ContentService
     .createTextOutput(JSON.stringify({
       ok: true,
       service: "Sabay Ta Lumina Market Hub API",
+      connectedSheet: ss ? ss.getName() : "ERROR: No Spreadsheet Connected! Set SHEET_ID.",
       message: "Web App is live and ready for POST requests."
     }))
     .setMimeType(ContentService.MimeType.JSON);
@@ -11,7 +22,7 @@ function doGet(e) {
 function doPost(e) {
   const data = JSON.parse(e.postData.contents);
 
-  // 1. Handle Consumer / Supplier Login & Registration first
+  // 1. Handle Consumer / Supplier Login & Registration
   if (data.action === "login" || data.action === "register") {
     const authResult = handleUserAuth(data);
     return ContentService
@@ -19,8 +30,41 @@ function doPost(e) {
       .setMimeType(ContentService.MimeType.JSON);
   }
 
-  // 2. Keep all your existing order, supplier listing, Drive photo, and Telegram code below this line:
-  // ...
+  // 2. Handle Orders, Supplier Listings, Rides & Inquiries
+  const ss = getDB();
+  const targetTab = data.module || "consumerForm";
+  let sheet = ss.getSheetByName(targetTab);
+
+  if (!sheet) {
+    sheet = ss.insertSheet(targetTab);
+    sheet.appendRow([
+      "Timestamp", "UserID", "Role", "CustomerName", "BlockLot",
+      "Contact", "Items", "TotalAmount", "PaymentMethod", "Fulfillment", "Notes", "Status"
+    ]);
+  }
+
+  const itemsSummary = Array.isArray(data.items)
+    ? data.items.map(i => i.qty ? `${i.qty}x ${i.title} (${i.variant})` : `${i.title}: ${i.details || ""}`).join(" | ")
+    : "";
+
+  sheet.appendRow([
+    data.timestamp || new Date().toISOString(),
+    data.userId || "GUEST",
+    data.role || "Buyer",
+    data.customerName || "",
+    data.blockLot || "",
+    data.contact || "",
+    itemsSummary,
+    data.totalAmount || 0,
+    data.paymentMethod || "",
+    data.fulfillment || "Doorstep Delivery",
+    data.notes || "",
+    "New"
+  ]);
+
+  return ContentService
+    .createTextOutput(JSON.stringify({ ok: true, savedTo: targetTab }))
+    .setMimeType(ContentService.MimeType.JSON);
 }
 
 function hashPin(pin) {
@@ -29,7 +73,7 @@ function hashPin(pin) {
 }
 
 function getOrCreateUsersSheet() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = getDB();
   let sheet = ss.getSheetByName("Users");
   if (!sheet) {
     sheet = ss.insertSheet("Users");
@@ -45,7 +89,7 @@ function normalizeMobile(mobile) {
 function handleUserAuth(data) {
   const sheet = getOrCreateUsersSheet();
   const rows = sheet.getDataRange().getValues();
-  const action = data.action; // "register" or "login"
+  const action = data.action;
   const role = data.role === "Supplier" ? "Supplier" : "Consumer";
   const prefix = role === "Supplier" ? "SUP-" : "CON-";
   const mobile = normalizeMobile(data.mobile);
@@ -55,7 +99,6 @@ function handleUserAuth(data) {
     return { ok: false, error: "Mobile number and 4-digit PIN are required." };
   }
 
-  // Search existing rows for matching Mobile + Role
   let existingRow = null;
   let roleCount = 0;
 
