@@ -1,5 +1,5 @@
 // 1. PASTE YOUR GOOGLE SHEET ID HERE (from https://docs.google.com/spreadsheets/d/YOUR_ID/edit)
-const SHEET_ID = "1FP5tY-Cor2njIFu5LxuNKyLso3R05sCflX34ae5UBtsE";
+const SHEET_ID = "1FP5tY-Cor2njIFu5LxuNKyLso3R05sCflX34ae5UBts";
 
 function getDB() {
   return SHEET_ID && SHEET_ID !== "PASTE_YOUR_GOOGLE_SHEET_ID_HERE"
