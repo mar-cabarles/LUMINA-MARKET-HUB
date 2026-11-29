@@ -29,92 +29,15 @@
     }
 
     body {
-      background: #e5e7eb;
+      background: var(--bg);
       color: var(--ink);
       min-height: 100vh;
-    }
-
-    .preview-toolbar {
-      display: none;
-    }
-
-    @media (min-width: 768px) {
-      .preview-toolbar {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 12px;
-        background: #111827;
-        color: #ffffff;
-        padding: 10px 16px;
-        font-size: 13px;
-        position: sticky;
-        top: 0;
-        z-index: 100;
-      }
-      .preview-btn {
-        background: #374151;
-        color: #ffffff;
-        border: 1px solid #4b5563;
-        padding: 6px 14px;
-        border-radius: 8px;
-        font-size: 12px;
-        font-weight: 600;
-        cursor: pointer;
-      }
-      .preview-btn.active {
-        background: var(--green);
-        border-color: var(--green);
-      }
-
-      body.phone-mode {
-        padding-bottom: 32px;
-      }
-      body.phone-mode .app-shell {
-        width: 393px;
-        height: 820px;
-        margin: 20px auto 0;
-        border-radius: 44px;
-        border: 12px solid #1f2937;
-        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
-        overflow-y: auto;
-        overflow-x: hidden;
-        position: relative;
-        background: var(--bg);
-      }
-      body.phone-mode .phone-notch {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        background: #ffffff;
-        padding: 10px 22px 6px;
-        font-size: 12px;
-        font-weight: 700;
-        position: sticky;
-        top: 0;
-        z-index: 45;
-      }
-      body.phone-mode .notch-pill {
-        width: 96px;
-        height: 22px;
-        background: #111827;
-        border-radius: 999px;
-      }
-      body.phone-mode .sticky-bottom,
-      body.phone-mode .modal-backdrop,
-      body.phone-mode .gallery-backdrop {
-        position: sticky;
-      }
     }
 
     .app-shell {
       background: var(--bg);
       min-height: 100vh;
       padding-bottom: 92px;
-    }
-
-    .phone-notch {
-      display: none;
     }
 
     header {
@@ -124,10 +47,6 @@
       position: sticky;
       top: 0;
       z-index: 40;
-    }
-
-    body.phone-mode header {
-      top: 38px;
     }
 
     .header-inner {
@@ -356,10 +275,6 @@
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
       gap: 12px;
-    }
-
-    body.phone-mode .grid {
-      grid-template-columns: 1fr;
     }
 
     .item-card {
@@ -1553,22 +1468,9 @@
     }
   </style>
 </head>
-<body class="phone-mode">
-
-  <!-- Desktop Studio Toggle -->
-  <div class="preview-toolbar">
-    <span>Lumina Webapp Preview:</span>
-    <button class="preview-btn active" id="btnPhoneView" onclick="setViewMode('phone')">Mobile Phone (393×820)</button>
-    <button class="preview-btn" id="btnFullView" onclick="setViewMode('full')">Full Desktop View</button>
-  </div>
+<body>
 
   <div class="app-shell">
-    <div class="phone-notch">
-      <span>11:54</span>
-      <div class="notch-pill"></div>
-      <span>5G • 100%</span>
-    </div>
-
     <!-- Unified Sticky Header -->
     <header>
       <div class="header-inner">
@@ -2035,7 +1937,7 @@
     // =========================================================================
     // CONFIGURATION: REPLACE WITH YOUR DEPLOYED GOOGLE APPS SCRIPT WEB APP URL
     // =========================================================================
-    const GAS_ENDPOINT = "https://script.google.com/macros/s/AKfycbx_9y6mvNao_BAo0PPUyHmazEDwwY33e2tudydNuXZiGy-WL1oKNXilztqlRArn6kjH/exec";
+    const GAS_ENDPOINT = "https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec";
 
     function makeSvgSlide(bg, title, subtitle, innerSvg) {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
@@ -2250,21 +2152,6 @@
       } catch (e) {}
     }
 
-    function setViewMode(mode) {
-      const body = document.body;
-      const btnPhone = document.getElementById("btnPhoneView");
-      const btnFull = document.getElementById("btnFullView");
-      if (mode === "phone") {
-        body.classList.add("phone-mode");
-        btnPhone.classList.add("active");
-        btnFull.classList.remove("active");
-      } else {
-        body.classList.remove("phone-mode");
-        btnFull.classList.add("active");
-        btnPhone.classList.remove("active");
-      }
-    }
-
     function switchRole(role) {
       const buyerView = document.getElementById("buyerView");
       const supplierView = document.getElementById("supplierView");
@@ -2426,7 +2313,6 @@
           };
 
       try {
-        // Fallback local ID generator if GAS_ENDPOINT is still placeholder during offline testing
         if (GAS_ENDPOINT.includes("YOUR_DEPLOYMENT_ID")) {
           const prefix = payload.role === "Supplier" ? "SUP-" : "CON-";
           const localId = prefix + String(Math.floor(1002 + Math.random() * 899));
