@@ -1,0 +1,3243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#15803d" />
+  <title>Sabay Ta | Lumina Community Market Hub</title>
+  <style>
+    :root {
+      --green: #15803d;
+      --green-dark: #14532d;
+      --green-soft: #dcfce7;
+      --orange: #ea580c;
+      --orange-soft: #ffedd5;
+      --ink: #111827;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --surface: #ffffff;
+      --bg: #f4f4f6;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: #e5e7eb;
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    .preview-toolbar {
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .preview-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        background: #111827;
+        color: #ffffff;
+        padding: 10px 16px;
+        font-size: 13px;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+      .preview-btn {
+        background: #374151;
+        color: #ffffff;
+        border: 1px solid #4b5563;
+        padding: 6px 14px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .preview-btn.active {
+        background: var(--green);
+        border-color: var(--green);
+      }
+
+      body.phone-mode {
+        padding-bottom: 32px;
+      }
+      body.phone-mode .app-shell {
+        width: 393px;
+        height: 820px;
+        margin: 20px auto 0;
+        border-radius: 44px;
+        border: 12px solid #1f2937;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+        overflow-y: auto;
+        overflow-x: hidden;
+        position: relative;
+        background: var(--bg);
+      }
+      body.phone-mode .phone-notch {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #ffffff;
+        padding: 10px 22px 6px;
+        font-size: 12px;
+        font-weight: 700;
+        position: sticky;
+        top: 0;
+        z-index: 45;
+      }
+      body.phone-mode .notch-pill {
+        width: 96px;
+        height: 22px;
+        background: #111827;
+        border-radius: 999px;
+      }
+      body.phone-mode .sticky-bottom,
+      body.phone-mode .modal-backdrop,
+      body.phone-mode .gallery-backdrop {
+        position: sticky;
+      }
+    }
+
+    .app-shell {
+      background: var(--bg);
+      min-height: 100vh;
+      padding-bottom: 92px;
+    }
+
+    .phone-notch {
+      display: none;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    body.phone-mode header {
+      top: 38px;
+    }
+
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .brand-mark {
+      background: var(--green);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 11px;
+      padding: 7px 8px;
+      border-radius: 9px;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-btn {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 7px 9px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .pill-btn.account-verified {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      color: #1d4ed8;
+    }
+
+    .pill-btn.supplier-verified {
+      background: #fff7ed;
+      border-color: #fdba74;
+      color: #c2410c;
+    }
+
+    .pill-btn.cart-btn {
+      background: var(--green-soft);
+      border-color: #86efac;
+      color: var(--green-dark);
+    }
+
+    .pill-btn.cart-btn.has-items {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+    }
+
+    .role-segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+    }
+
+    .role-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 7px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .role-btn.active {
+      background: #ffffff;
+      color: var(--green-dark);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .role-btn.active.supplier-active {
+      color: var(--orange);
+    }
+
+    .discovery-box {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 14px 14px;
+    }
+
+    .discovery-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .search-field {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 14px;
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    .search-field:focus {
+      background: #ffffff;
+      border-color: var(--green);
+    }
+
+    .trust-row {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+
+    .trust-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .trust-chip {
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .cat-strip {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .cat-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-tab {
+      white-space: nowrap;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .cat-tab.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+    }
+
+    .feed {
+      max-width: 1080px;
+      margin: 14px auto 0;
+      padding: 0 14px;
+    }
+
+    .feed-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .feed-header h2 {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .feed-header span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 12px;
+    }
+
+    body.phone-mode .grid {
+      grid-template-columns: 1fr;
+    }
+
+    .item-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .visual-header {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .visual-header img.cover-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badge-status {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: #ffffff;
+      color: var(--green-dark);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      z-index: 2;
+    }
+
+    .badge-status.pool {
+      background: var(--orange-soft);
+      color: #9a3412;
+      border-color: #fed7aa;
+    }
+
+    .badge-delivery {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--green);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 6px;
+      z-index: 2;
+    }
+
+    .badge-cat {
+      position: absolute;
+      bottom: 8px;
+      right: 10px;
+      background: rgba(17, 24, 39, 0.88);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      z-index: 2;
+    }
+
+    .badge-photos {
+      position: absolute;
+      bottom: 8px;
+      left: 10px;
+      background: rgba(17, 24, 39, 0.82);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      z-index: 2;
+    }
+
+    .card-thumb-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 8px 14px 0;
+    }
+
+    .card-thumb-btn {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 8px;
+      border: 1.5px solid var(--line);
+      overflow: hidden;
+      padding: 0;
+      background: #f9fafb;
+      cursor: pointer;
+    }
+
+    .card-thumb-btn.active {
+      border-color: var(--green);
+    }
+
+    .card-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-content {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .item-name {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .item-loc {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .supplier-id-chip {
+      display: inline-block;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      color: #9a3412;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+      margin-top: 4px;
+    }
+
+    .variant-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .variant-pill {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: var(--green-dark);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .tier-matrix {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--bg);
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+    }
+
+    .tier-cell span {
+      display: block;
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .tier-cell strong {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+
+    .tier-cell.alt strong {
+      color: var(--ink);
+    }
+
+    .moq-box {
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 8px;
+      padding: 7px 9px;
+    }
+
+    .moq-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      color: #9a3412;
+      margin-bottom: 4px;
+    }
+
+    .moq-bar {
+      height: 6px;
+      background: #ffedd5;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .moq-fill {
+      height: 100%;
+      background: var(--orange);
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .pay-tags {
+      display: flex;
+      gap: 4px;
+    }
+
+    .pay-tag {
+      background: #f3f4f6;
+      border: 1px solid var(--line);
+      color: #374151;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .card-footer {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 8px;
+      padding: 0 14px 14px;
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-primary:active {
+      background: var(--green-dark);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-supplier-submit {
+      background: var(--orange);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 13px;
+      font-size: 14px;
+      font-weight: 800;
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .btn-supplier-submit:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 6px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    /* Supplier Hub View */
+    .supplier-hub {
+      max-width: 640px;
+      margin: 14px auto 0;
+      padding: 0 14px;
+      display: none;
+    }
+
+    .supplier-banner {
+      background: #111827;
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .supplier-banner span {
+      display: inline-block;
+      background: var(--orange);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .supplier-banner h2 {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .supplier-banner p {
+      font-size: 12px;
+      color: #d1d5db;
+      line-height: 1.4;
+    }
+
+    .supplier-id-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .supplier-id-bar strong {
+      display: block;
+      font-size: 13px;
+      color: #9a3412;
+    }
+
+    .supplier-id-bar span {
+      font-size: 11px;
+      color: #c2410c;
+    }
+
+    .supplier-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .supplier-card h3 {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .ratio-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .ratio-pills {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 2px;
+    }
+
+    .ratio-pill {
+      border: none;
+      background: transparent;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--muted);
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .ratio-pill.active {
+      background: #ffffff;
+      color: var(--green-dark);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+
+    .ratio-hint {
+      font-size: 10px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .photo-upload-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .photo-slot {
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 11px;
+      background: #f8fafc;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6px;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .photo-upload-grid.ratio-1-1 .photo-slot {
+      aspect-ratio: 1 / 1;
+    }
+
+    .photo-slot.has-img {
+      border-style: solid;
+      border-color: var(--green);
+      padding: 0;
+    }
+
+    .photo-slot input[type="file"] {
+      display: none;
+    }
+
+    .slot-plus {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: #334155;
+      font-weight: 800;
+      font-size: 15px;
+      line-height: 24px;
+      margin-bottom: 3px;
+    }
+
+    .slot-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: #475569;
+      line-height: 1.2;
+    }
+
+    .slot-preview-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .slot-remove-btn {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(17, 24, 39, 0.82);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 22px;
+      text-align: center;
+      cursor: pointer;
+      z-index: 3;
+    }
+
+    .slot-badge {
+      position: absolute;
+      bottom: 4px;
+      left: 4px;
+      background: rgba(21, 128, 61, 0.9);
+      color: #ffffff;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+
+    .variants-box {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .variants-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .variants-top label {
+      margin-bottom: 0;
+    }
+
+    .preset-btn {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1d4ed8;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .variant-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr 28px;
+      gap: 6px;
+      margin-bottom: 6px;
+      align-items: center;
+    }
+
+    .variant-row input {
+      padding: 8px 9px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 13px;
+      background: #ffffff;
+      width: 100%;
+    }
+
+    .del-var-btn {
+      width: 28px;
+      height: 32px;
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #dc2626;
+      border-radius: 7px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .add-var-btn {
+      width: 100%;
+      background: #ffffff;
+      border: 1px dashed #9ca3af;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .delivery-notice-box {
+      background: var(--green-soft);
+      border: 1px solid #86efac;
+      color: var(--green-dark);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .sticky-bottom {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #111827;
+      color: #ffffff;
+      padding: 10px 14px;
+      z-index: 35;
+      transition: background 0.2s ease;
+    }
+
+    .sticky-bottom.basket-active {
+      background: var(--green-dark);
+      box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.18);
+    }
+
+    .sticky-row {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sticky-info strong {
+      display: block;
+      font-size: 13px;
+    }
+
+    .sticky-info span {
+      font-size: 11px;
+      color: #d1d5db;
+    }
+
+    .btn-orange {
+      background: var(--orange);
+      color: #ffffff;
+      border: none;
+      border-radius: 9px;
+      padding: 9px 13px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .btn-checkout-bar {
+      background: #ffffff;
+      color: var(--green-dark);
+      border: none;
+      border-radius: 9px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    /* Consumer Photo Explorer Lightbox */
+    .gallery-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.94);
+      z-index: 75;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px;
+      color: #ffffff;
+    }
+
+    .gallery-backdrop.open {
+      display: flex;
+    }
+
+    .gallery-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .gallery-top h4 {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .gallery-top span {
+      font-size: 12px;
+      color: #9ca3af;
+    }
+
+    .gallery-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      margin: 12px 0;
+      overflow: hidden;
+    }
+
+    .gallery-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: 12px;
+      object-fit: contain;
+    }
+
+    .gallery-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .gallery-nav-btn.prev {
+      left: 6px;
+    }
+
+    .gallery-nav-btn.next {
+      right: 6px;
+    }
+
+    .gallery-thumbs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .gallery-thumb {
+      width: 64px;
+      aspect-ratio: 4 / 3;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      overflow: hidden;
+      cursor: pointer;
+      opacity: 0.6;
+    }
+
+    .gallery-thumb.active {
+      border-color: #22c55e;
+      opacity: 1;
+    }
+
+    .gallery-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Slide-Up Bottom Sheet Drawer */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.6);
+      z-index: 60;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .sheet {
+      background: #ffffff;
+      width: 100%;
+      max-width: 480px;
+      border-radius: 20px 20px 0 0;
+      padding: 14px 16px 24px;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .sheet-handle {
+      width: 40px;
+      height: 4px;
+      background: #d1d5db;
+      border-radius: 999px;
+      margin: 0 auto 10px;
+    }
+
+    .step-pill {
+      display: inline-block;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .sheet-head h3 {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .close-x {
+      background: #f3f4f6;
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .field {
+      margin-bottom: 10px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #374151;
+      margin-bottom: 4px;
+    }
+
+    .input {
+      width: 100%;
+      padding: 10px 11px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-size: 14px;
+      background: #ffffff;
+    }
+
+    .qty-stepper {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .qty-btn {
+      width: 44px;
+      height: 42px;
+      border: none;
+      background: #f3f4f6;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .qty-btn:active {
+      background: #e5e7eb;
+    }
+
+    .qty-val {
+      flex: 1;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 800;
+      border: none;
+      outline: none;
+      width: 40px;
+    }
+
+    /* Auth Tabs & Unique ID Badge Card */
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      margin-bottom: 12px;
+    }
+
+    .auth-tab-btn {
+      border: none;
+      background: transparent;
+      padding: 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .auth-tab-btn.active {
+      background: #ffffff;
+      color: var(--green-dark);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+
+    .active-id-card {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .active-id-card.supplier-theme {
+      background: #fff7ed;
+      border-color: #fed7aa;
+    }
+
+    .id-pill-large {
+      display: inline-block;
+      background: #1d4ed8;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      letter-spacing: 0.6px;
+      margin-bottom: 6px;
+    }
+
+    .active-id-card.supplier-theme .id-pill-large {
+      background: var(--orange);
+    }
+
+    .decision-card {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .decision-top {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .decision-badge {
+      display: inline-block;
+      background: var(--green);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .decision-top h4 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .decision-top p {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .summary-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .summary-box-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #374151;
+    }
+
+    .clear-all-btn {
+      background: none;
+      border: none;
+      color: #dc2626;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cart-summary-list {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+
+    .cart-line {
+      padding: 9px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .cart-line:last-child {
+      border-bottom: none;
+    }
+
+    .cart-line-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .cart-line-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .cart-line-subtotal {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--green-dark);
+      white-space: nowrap;
+    }
+
+    .variant-mini-select {
+      width: 100%;
+      padding: 5px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #374151;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      margin-bottom: 7px;
+    }
+
+    .cart-line-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mini-stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .mini-qty-btn {
+      width: 28px;
+      height: 26px;
+      border: none;
+      background: #f3f4f6;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .mini-qty-btn:active {
+      background: #e5e7eb;
+    }
+
+    .mini-qty-num {
+      padding: 0 10px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .remove-btn {
+      color: #dc2626;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .decision-total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--green-soft);
+      border: 1px solid #86efac;
+      border-radius: 9px;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+    }
+
+    .decision-total-row span {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green-dark);
+    }
+
+    .decision-total-row strong {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+
+    .decision-actions {
+      display: grid;
+      gap: 8px;
+    }
+
+    .btn-decision-submit {
+      background: var(--green);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 13px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-decision-more {
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .total-strip {
+      background: var(--green-soft);
+      border: 1px solid #86efac;
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 12px 0;
+    }
+
+    .total-strip span {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green-dark);
+    }
+
+    .total-strip strong {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111827;
+      color: #ffffff;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 90;
+      display: none;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      text-align: center;
+      max-width: 90%;
+    }
+  </style>
+</head>
+<body class="phone-mode">
+
+  <!-- Desktop Studio Toggle -->
+  <div class="preview-toolbar">
+    <span>Lumina Webapp Preview:</span>
+    <button class="preview-btn active" id="btnPhoneView" onclick="setViewMode('phone')">Mobile Phone (393×820)</button>
+    <button class="preview-btn" id="btnFullView" onclick="setViewMode('full')">Full Desktop View</button>
+  </div>
+
+  <div class="app-shell">
+    <div class="phone-notch">
+      <span>11:54</span>
+      <div class="notch-pill"></div>
+      <span>5G • 100%</span>
+    </div>
+
+    <!-- Unified Sticky Header -->
+    <header>
+      <div class="header-inner">
+        <div class="header-row">
+          <div class="brand">
+            <div class="brand-mark">SABAY TA</div>
+            <div>
+              <div class="brand-title">Lumina Market Hub</div>
+              <div class="brand-sub">Doorstep Delivery • Brgy. Taguibo</div>
+            </div>
+          </div>
+          <div class="header-actions">
+            <button class="pill-btn" id="neighborAccountBtn" onclick="openAuthSheet()">
+              Login / ID
+            </button>
+            <button class="pill-btn cart-btn" id="headerBasketBtn" onclick="openCartSheet()">
+              Basket (<span id="cartCount">0</span>)
+            </button>
+          </div>
+        </div>
+
+        <!-- Visible Buyer vs Supplier Switcher -->
+        <div class="role-segmented">
+          <button class="role-btn active" id="roleBuyerBtn" onclick="switchRole('buyer')">
+            I'm a Buyer
+          </button>
+          <button class="role-btn" id="roleSupplierBtn" onclick="switchRole('supplier')">
+            I'm a Supplier (+ Sell)
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 1: BUYER MARKETPLACE                                           -->
+    <!-- =================================================================== -->
+    <div id="buyerView">
+      <section class="discovery-box">
+        <div class="discovery-inner">
+          <input
+            type="text"
+            id="searchBox"
+            class="search-field"
+            placeholder="Search water ₱30, eggs (XL/L/M/S), honey, tuna..."
+            oninput="renderFeed()"
+          />
+
+          <div class="trust-row">
+            <span class="trust-chip"><span class="dot"></span> All Items For Doorstep Delivery</span>
+            <span class="trust-chip"><span class="dot"></span> Unique CON / SUP IDs</span>
+            <span class="trust-chip"><span class="dot"></span> Cash & GCash</span>
+          </div>
+
+          <div class="cat-strip">
+            <button class="cat-tab active" onclick="selectCat('all', this)">All</button>
+            <button class="cat-tab" onclick="selectCat('water', this)">Water Refill</button>
+            <button class="cat-tab" onclick="selectCat('pantry', this)">Honey & Eggs</button>
+            <button class="cat-tab" onclick="selectCat('pool', this)">Seafood Pool</button>
+            <button class="cat-tab" onclick="selectCat('rides', this)">Rides & Bills</button>
+          </div>
+        </div>
+      </section>
+
+      <main class="feed">
+        <div class="feed-header">
+          <h2>All Products For Delivery • Tap "+ Add"</h2>
+          <span id="listingCount">6 items</span>
+        </div>
+        <div class="grid" id="cardGrid"></div>
+      </main>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 2: SUPPLIER / NEIGHBOR SELLER HUB                              -->
+    <!-- =================================================================== -->
+    <section class="supplier-hub" id="supplierView">
+      <div class="supplier-banner">
+        <span>Lumina Neighbor Supplier</span>
+        <h2>Sell & Deliver to Neighbors</h2>
+        <p>Log in to get your permanent Supplier ID (SUP-XXXX), upload up to 3 standardized-ratio photos, and list all sizes or tray packs.</p>
+      </div>
+
+      <!-- Supplier ID Status Banner -->
+      <div class="supplier-id-bar">
+        <div>
+          <strong id="supBannerIdTitle">Supplier ID: Not Signed In</strong>
+          <span id="supBannerIdSub">Sign in or register to link listings to your SUP-ID</span>
+        </div>
+        <button type="button" class="btn-orange" onclick="openAuthSheet('Supplier')">
+          Get / Login SUP-ID
+        </button>
+      </div>
+
+      <div class="supplier-card">
+        <h3>Post a New Delivery Listing</h3>
+        <form id="supplierForm" onsubmit="submitSupplierListing(event)">
+
+          <!-- 3-Image Uploader with Enforced Aspect Ratio -->
+          <div class="field">
+            <div class="ratio-header">
+              <label style="margin-bottom:0;">Product Photos (Up to 3 Images) *</label>
+              <div class="ratio-pills">
+                <button type="button" class="ratio-pill active" id="ratio43Btn" onclick="setSupplierRatio('4:3')">4:3 Standard</button>
+                <button type="button" class="ratio-pill" id="ratio11Btn" onclick="setSupplierRatio('1:1')">1:1 Square</button>
+              </div>
+            </div>
+            <div class="ratio-hint" id="ratioHintText">Auto-crops to 4:3 landscape ratio (800×600px) so product cards stay uniform.</div>
+
+            <div class="photo-upload-grid" id="photoUploadGrid">
+              <div class="photo-slot" id="slotBox0" onclick="triggerPhotoInput(0)">
+                <input type="file" id="photoInput0" accept="image/*" onchange="handlePhotoUpload(0, event)" />
+                <div class="slot-plus">+</div>
+                <div class="slot-label">Photo 1<br/>Main Cover</div>
+              </div>
+
+              <div class="photo-slot" id="slotBox1" onclick="triggerPhotoInput(1)">
+                <input type="file" id="photoInput1" accept="image/*" onchange="handlePhotoUpload(1, event)" />
+                <div class="slot-plus">+</div>
+                <div class="slot-label">Photo 2<br/>Angle / Pack</div>
+              </div>
+
+              <div class="photo-slot" id="slotBox2" onclick="triggerPhotoInput(2)">
+                <input type="file" id="photoInput2" accept="image/*" onchange="handlePhotoUpload(2, event)" />
+                <div class="slot-plus">+</div>
+                <div class="slot-label">Photo 3<br/>Size / Detail</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="supItemName">Product / Service Name *</label>
+            <input type="text" id="supItemName" class="input" placeholder="e.g. Fresh White Eggs or Homemade Leche Flan" required />
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="supCategory">Category *</label>
+              <select id="supCategory" class="input">
+                <option value="pantry">Honey, Eggs & Food</option>
+                <option value="pool">Fresh Produce / Seafood</option>
+                <option value="water">Water & Beverages</option>
+                <option value="rides">Home & Services</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="supStock">Available Stock *</label>
+              <input type="text" id="supStock" class="input" placeholder="e.g. 20 trays ready" required />
+            </div>
+          </div>
+
+          <!-- Dynamic Sizes / Pack Options Builder -->
+          <div class="variants-box">
+            <div class="variants-top">
+              <label>Sizes & Pack Options (Price in ₱) *</label>
+              <button type="button" class="preset-btn" onclick="applyEggPreset()">+ Load Egg Sizes (XL/L/M/S)</button>
+            </div>
+            <div id="supplierVariantRows"></div>
+            <button type="button" class="add-var-btn" onclick="addSupplierVariantRow('', '')">+ Add Another Size / Pack Option</button>
+          </div>
+
+          <div class="delivery-notice-box">
+            &#10003; Fulfillment Mode: Doorstep Delivery to Buyer's Phase / Block / Lot in Lumina Homes
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="supBlockLot">Your Phase / Block / Lot *</label>
+              <input type="text" id="supBlockLot" class="input" placeholder="Ph 1 Blk 12 Lot 5" required />
+            </div>
+            <div class="field">
+              <label for="supContact">Mobile / Messenger *</label>
+              <input type="text" id="supContact" class="input" placeholder="09XX-XXX-XXXX" required />
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="supSellerName">Seller Name *</label>
+              <input type="text" id="supSellerName" class="input" placeholder="Your Name" required />
+            </div>
+            <div class="field">
+              <label for="supPayment">Accepted Payment</label>
+              <select id="supPayment" class="input">
+                <option value="Cash & GCash">Cash & GCash</option>
+                <option value="Cash Only">Cash Only</option>
+                <option value="GCash Only">GCash Only</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="supNotes">Delivery Schedule / Notes (Optional)</label>
+            <input type="text" id="supNotes" class="input" placeholder="e.g. Same-day delivery within Lumina Phase 1-3" />
+          </div>
+
+          <button type="submit" class="btn-supplier-submit" id="supSubmitBtn">
+            Publish Delivery Listing
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Dynamic Sticky Bottom Bar (Buyer Mode) -->
+    <div class="sticky-bottom" id="stickyBar">
+      <div class="sticky-row" id="stickyDefaultRow">
+        <div class="sticky-info">
+          <strong>All Items Delivered to Your Doorstep</strong>
+          <span>Need a Ride or BCWD/ANECO Bill Run? Tap Book Ride</span>
+        </div>
+        <button class="btn-orange" onclick="openItemSheet('xtrail-ride')">Book Ride</button>
+      </div>
+
+      <div class="sticky-row" id="stickyBasketRow" style="display:none;">
+        <div class="sticky-info">
+          <strong id="stickyBasketSummary">1 Item in Basket • ₱30</strong>
+          <span>Not sent yet — tap View Basket to review or submit</span>
+        </div>
+        <button class="btn-checkout-bar" onclick="openCartSheet()">View Basket &rarr;</button>
+      </div>
+    </div>
+
+    <!-- Fullscreen 3-Photo Explorer Lightbox for Consumers -->
+    <div class="gallery-backdrop" id="galleryBackdrop">
+      <div class="gallery-top">
+        <div>
+          <h4 id="galleryTitle">Product Photos</h4>
+          <span id="galleryCounter">Photo 1 of 3</span>
+        </div>
+        <button class="close-x" style="background:rgba(255,255,255,0.2);color:#ffffff;" onclick="closeGallery()">&times;</button>
+      </div>
+
+      <div class="gallery-stage">
+        <button class="gallery-nav-btn prev" id="galPrevBtn" onclick="stepGallery(-1)">&lsaquo;</button>
+        <img id="galleryMainImg" src="" alt="Product photo" />
+        <button class="gallery-nav-btn next" id="galNextBtn" onclick="stepGallery(1)">&rsaquo;</button>
+      </div>
+
+      <div>
+        <div class="gallery-thumbs" id="galleryThumbsRow"></div>
+        <button class="btn-primary" style="width:100%;padding:13px;font-size:14px;" id="galleryOrderBtn">
+          + Add / Order For Delivery
+        </button>
+      </div>
+    </div>
+
+    <!-- Slide-Up Bottom Sheet Drawer -->
+    <div class="modal-backdrop" id="sheetBackdrop" onclick="handleBackdrop(event)">
+      <div class="sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-head">
+          <div>
+            <span class="step-pill" id="stepIndicator">Step 1 • Choose Option</span>
+            <h3 id="sheetTitle">Select Item</h3>
+          </div>
+          <button class="close-x" onclick="closeSheet()">&times;</button>
+        </div>
+
+        <!-- VIEW A: Item Option & Quantity Picker -->
+        <div id="itemConfigurator">
+          <div class="field">
+            <label for="tierSelect">Choose Size / Pack Option</label>
+            <select id="tierSelect" class="input" onchange="updateSheetPrice()"></select>
+          </div>
+
+          <div class="field">
+            <label>Quantity</label>
+            <div class="qty-stepper">
+              <button type="button" class="qty-btn" onclick="changeQty(-1)">&minus;</button>
+              <input type="number" id="qtyInput" class="qty-val" value="1" min="1" max="50" oninput="updateSheetPrice()" />
+              <button type="button" class="qty-btn" onclick="changeQty(1)">+</button>
+            </div>
+          </div>
+
+          <div style="font-size:11px;font-weight:700;color:var(--green-dark);margin-bottom:8px;">
+            &#10003; Includes doorstep delivery to your Lumina Phase / Block / Lot
+          </div>
+
+          <button type="button" class="btn-primary" style="width:100%;padding:13px;font-size:14px;" id="btnAddBasket" onclick="addCurrentToBasket()">
+            + Add to Basket (₱30)
+          </button>
+        </div>
+
+        <!-- VIEW B: Editable Order Summary + Decision Prompt -->
+        <div id="decisionPrompt" style="display:none;">
+          <div class="decision-card">
+            <div class="decision-top">
+              <span class="decision-badge">&#10003; Added to Delivery Basket</span>
+              <h4>Do you want to order more or submit?</h4>
+              <p>Update sizes, trays, quantities, or remove items below before submitting.</p>
+            </div>
+
+            <div class="summary-header-row">
+              <span class="summary-box-title">Current Order Summary</span>
+              <button type="button" class="clear-all-btn" onclick="clearBasket()">Clear All</button>
+            </div>
+            <div class="cart-summary-list" id="decisionBasketList"></div>
+
+            <div class="decision-total-row">
+              <span>Running Basket Total</span>
+              <strong id="decisionTotalAmount">₱30</strong>
+            </div>
+
+            <div class="decision-actions">
+              <button type="button" class="btn-decision-submit" onclick="openCartSheet()">
+                Submit Delivery Order &rarr;
+              </button>
+              <button type="button" class="btn-decision-more" onclick="orderMoreItems()">
+                + Order More Items
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW C: Editable Basket Review + Delivery Address Checkout / Web Inquiry Form -->
+        <div id="checkoutContainer" style="display:none;">
+          <div id="basketSection">
+            <div class="summary-header-row">
+              <span class="summary-box-title">Review or Update Delivery Items</span>
+              <button type="button" class="clear-all-btn" onclick="clearBasket()">Clear All</button>
+            </div>
+            <div class="cart-summary-list" id="basketList"></div>
+            <button type="button" class="btn-secondary" style="width:100%;margin-bottom:12px;" onclick="orderMoreItems()">
+              + Order More Items
+            </button>
+          </div>
+
+          <form id="checkoutForm" onsubmit="submitToBackend(event)">
+            <div class="field" id="extraNoteField" style="display:none;">
+              <label id="extraNoteLabel" for="extraNoteInput">Details</label>
+              <textarea id="extraNoteInput" class="input" rows="2" placeholder="Enter your question or trip time..."></textarea>
+            </div>
+
+            <div class="row-2">
+              <div class="field">
+                <label for="custBlock">Delivery Phase / Block / Lot *</label>
+                <input type="text" id="custBlock" class="input" placeholder="Ph 1 Blk 12 Lot 5" required />
+              </div>
+              <div class="field">
+                <label for="custPhone">Mobile / Messenger *</label>
+                <input type="text" id="custPhone" class="input" placeholder="09XX-XXX-XXXX" required />
+              </div>
+            </div>
+
+            <div class="row-2" id="namePayRow">
+              <div class="field">
+                <label for="custName">Your Name *</label>
+                <input type="text" id="custName" class="input" placeholder="Your Name" required />
+              </div>
+              <div class="field" id="paymentFieldWrap">
+                <label for="payMethod">Payment</label>
+                <select id="payMethod" class="input">
+                  <option value="Cash on Delivery">Cash on Delivery</option>
+                  <option value="GCash">GCash</option>
+                  <option value="Maya">Maya</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="total-strip" id="totalBox">
+              <span>Total Payable (Doorstep Delivery)</span>
+              <strong id="sheetTotal">₱30</strong>
+            </div>
+
+            <button type="submit" class="btn-primary" style="width:100%;padding:13px;font-size:14px;" id="submitOrderBtn">
+              Confirm & Submit Delivery Order
+            </button>
+          </form>
+        </div>
+
+        <!-- VIEW D: Consumer & Supplier Login / Registration + Unique ID Card -->
+        <div id="authContainer" style="display:none;">
+          <!-- Shown when already logged in -->
+          <div id="loggedInProfileBox" style="display:none;">
+            <div class="active-id-card" id="activeIdCardBox">
+              <span class="id-pill-large" id="profileUserIdBadge">CON-1001</span>
+              <div style="font-size:15px;font-weight:800;margin-bottom:2px;" id="profileDisplayName">Juan Dela Cruz</div>
+              <div style="font-size:12px;color:#374151;" id="profileDisplayMeta">Consumer • Ph 1 Blk 12 Lot 5 • 0917-000-0000</div>
+            </div>
+            <p style="font-size:12px;color:#6b7280;margin-bottom:12px;line-height:1.4;">
+              Your unique ID is automatically attached to all your orders and listings in Lumina Market Hub.
+            </p>
+            <button type="button" class="btn-secondary" style="width:100%;color:#dc2626;border-color:#fecaca;" onclick="logoutAccount()">
+              Sign Out / Switch Account
+            </button>
+          </div>
+
+          <!-- Shown when signed out -->
+          <div id="authFormsBox">
+            <div class="auth-tabs">
+              <button type="button" class="auth-tab-btn active" id="tabRegisterBtn" onclick="switchAuthTab('register')">
+                Create Account (Get ID)
+              </button>
+              <button type="button" class="auth-tab-btn" id="tabLoginBtn" onclick="switchAuthTab('login')">
+                Sign In
+              </button>
+            </div>
+
+            <!-- Register Form -->
+            <form id="registerForm" onsubmit="submitAuthForm(event, 'register')">
+              <div class="field">
+                <label for="regRole">Account Type *</label>
+                <select id="regRole" class="input">
+                  <option value="Consumer">Consumer / Buyer (Gets CON-XXXX ID)</option>
+                  <option value="Supplier">Supplier / Seller (Gets SUP-XXXX ID)</option>
+                </select>
+              </div>
+              <div class="row-2">
+                <div class="field">
+                  <label for="regName">Full Name *</label>
+                  <input type="text" id="regName" class="input" placeholder="Juan Dela Cruz" required />
+                </div>
+                <div class="field">
+                  <label for="regBlock">Phase / Block / Lot *</label>
+                  <input type="text" id="regBlock" class="input" placeholder="Ph 1 Blk 12 Lot 5" required />
+                </div>
+              </div>
+              <div class="row-2">
+                <div class="field">
+                  <label for="regMobile">Mobile Number *</label>
+                  <input type="tel" id="regMobile" class="input" placeholder="09XX-XXX-XXXX" required />
+                </div>
+                <div class="field">
+                  <label for="regPin">Create 4-Digit PIN *</label>
+                  <input type="password" id="regPin" class="input" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="1234" required />
+                </div>
+              </div>
+              <button type="submit" class="btn-primary" style="width:100%;padding:13px;font-size:14px;" id="btnRegisterSubmit">
+                Register & Generate My Unique ID
+              </button>
+            </form>
+
+            <!-- Login Form -->
+            <form id="loginForm" style="display:none;" onsubmit="submitAuthForm(event, 'login')">
+              <div class="field">
+                <label for="loginRole">Account Type *</label>
+                <select id="loginRole" class="input">
+                  <option value="Consumer">Consumer (CON-XXXX)</option>
+                  <option value="Supplier">Supplier (SUP-XXXX)</option>
+                </select>
+              </div>
+              <div class="row-2">
+                <div class="field">
+                  <label for="loginMobile">Registered Mobile *</label>
+                  <input type="tel" id="loginMobile" class="input" placeholder="09XX-XXX-XXXX" required />
+                </div>
+                <div class="field">
+                  <label for="loginPin">4-Digit PIN *</label>
+                  <input type="password" id="loginPin" class="input" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="••••" required />
+                </div>
+              </div>
+              <button type="submit" class="btn-primary" style="width:100%;padding:13px;font-size:14px;" id="btnLoginSubmit">
+                Sign In to My Account
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastBox"></div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURATION: REPLACE WITH YOUR DEPLOYED GOOGLE APPS SCRIPT WEB APP URL
+    // =========================================================================
+    const GAS_ENDPOINT = "https://script.google.com/macros/s/AKfycbx_9y6mvNao_BAo0PPUyHmazEDwwY33e2tudydNuXZiGy-WL1oKNXilztqlRArn6kjH/exec";
+
+    function makeSvgSlide(bg, title, subtitle, innerSvg) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+        <rect width="800" height="600" fill="${bg}"/>
+        <g transform="translate(272,110) scale(4)">${innerSvg}</g>
+        <text x="400" y="470" font-family="sans-serif" font-size="32" font-weight="800" fill="#111827" text-anchor="middle">${title}</text>
+        <text x="400" y="516" font-family="sans-serif" font-size="21" font-weight="600" fill="#4b5563" text-anchor="middle">${subtitle}</text>
+      </svg>`;
+      return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+    }
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: "organic-eggs",
+        supplierId: "SUP-1001",
+        module: "consumerForm",
+        category: "pantry",
+        catLabel: "Honey & Eggs",
+        badge: "FRESH BATCH",
+        isPool: false,
+        title: "Farm-Fresh Organic White Eggs (XL, L, M, S)",
+        loc: "Lumina Homes Doorstep Delivery",
+        unitLabel: "Half Tray (15)",
+        unitPrice: 120,
+        altLabel: "1 Tray (30)",
+        altPrice: 280,
+        optionChips: ["XL", "L", "M", "S", "1 Tray (30)", "Half Tray (15)"],
+        stock: "All sizes ready for delivery",
+        payments: ["Cash", "GCash"],
+        bg: "#fef9c3",
+        photos: [
+          makeSvgSlide("#fef9c3", "Organic White Eggs • XL, L, M, S", "1 Tray (30 pcs) or Half Tray (15 pcs) • Delivered", `<rect x="12" y="36" width="40" height="14" rx="4" fill="#a8a29e"/><ellipse cx="22" cy="30" rx="7" ry="10" fill="#ffffff"/><ellipse cx="32" cy="28" rx="7" ry="10" fill="#fafaf9"/><ellipse cx="42" cy="30" rx="7" ry="10" fill="#ffffff"/>`),
+          makeSvgSlide("#fef08a", "Full 1 Tray (30 Eggs) — XL / L / M / S", "Sorted by Size • Delivered Fresh to Your Door", `<rect x="10" y="22" width="44" height="24" rx="4" fill="#d6d3d1"/><circle cx="20" cy="34" r="5" fill="#ffffff"/><circle cx="32" cy="34" r="5" fill="#ffffff"/><circle cx="44" cy="34" r="5" fill="#ffffff"/>`),
+          makeSvgSlide("#fffbeb", "Half Tray (15 Eggs) — XL / L / M / S", "Ideal Weekly Family Pack • Same-Day Delivery", `<rect x="16" y="24" width="32" height="20" rx="4" fill="#a8a29e"/><circle cx="25" cy="34" r="5" fill="#ffffff"/><circle cx="39" cy="34" r="5" fill="#ffffff"/>`)
+        ],
+        tiers: [
+          { label: "XL — Half Tray (15 Eggs) - ₱145", price: 145 },
+          { label: "XL — 1 Tray (30 Eggs) - ₱280", price: 280 },
+          { label: "L — Half Tray (15 Eggs) - ₱135", price: 135 },
+          { label: "L — 1 Tray (30 Eggs) - ₱265", price: 265 },
+          { label: "M — Half Tray (15 Eggs) - ₱125", price: 125 },
+          { label: "M — 1 Tray (30 Eggs) - ₱250", price: 250 },
+          { label: "S — Half Tray (15 Eggs) - ₱120", price: 120 },
+          { label: "S — 1 Tray (30 Eggs) - ₱235", price: 235 }
+        ]
+      },
+      {
+        id: "water-refill",
+        supplierId: "SUP-1001",
+        module: "waterForm",
+        category: "water",
+        catLabel: "Water Refill",
+        badge: "AVAILABLE TODAY",
+        isPool: false,
+        title: "Sabay Ta 5-Gallon Water Refill",
+        loc: "Lumina Homes Doorstep Delivery",
+        unitLabel: "Refill (Own Jug)",
+        unitPrice: 30,
+        altLabel: "New Starter Jug",
+        altPrice: 180,
+        optionChips: ["₱30 Refill", "₱180 New Jug", "5-Jug Bundle"],
+        stock: "Same-day delivery",
+        payments: ["Cash", "GCash"],
+        bg: "#e0f2fe",
+        photos: [
+          makeSvgSlide("#e0f2fe", "5-Gallon Purified Refill", "₱30 Own Container • Doorstep Delivery", `<rect x="18" y="16" width="28" height="40" rx="6" fill="#0284c7"/><rect x="24" y="8" width="16" height="8" rx="2" fill="#0369a1"/><rect x="18" y="28" width="28" height="6" fill="#bae6fd"/><rect x="18" y="40" width="28" height="6" fill="#bae6fd"/>`),
+          makeSvgSlide("#bae6fd", "Sealed & Sanitized Cap", "Clean Polycarbonate Jugs • Heat-Sealed", `<circle cx="32" cy="32" r="20" fill="#0369a1"/><path d="M22 32L29 39L43 25" stroke="#ffffff" stroke-width="4" fill="none"/>`),
+          makeSvgSlide("#f0f9ff", "5-Jug Family Bundle", "₱150 for 5 Refills • Scheduled Drop-off", `<rect x="8" y="22" width="14" height="24" rx="3" fill="#0284c7"/><rect x="25" y="22" width="14" height="24" rx="3" fill="#0369a1"/><rect x="42" y="22" width="14" height="24" rx="3" fill="#0284c7"/>`)
+        ],
+        tiers: [
+          { label: "5-Gal Refill (Own Container) - ₱30", price: 30 },
+          { label: "New 5-Gal Starter Bottle + Water - ₱180", price: 180 },
+          { label: "5-Jug Refill Bundle - ₱150", price: 150 }
+        ]
+      },
+      {
+        id: "marga-honey",
+        supplierId: "SUP-1001",
+        module: "consumerForm",
+        category: "pantry",
+        catLabel: "Honey & Eggs",
+        badge: "IN STOCK",
+        isPool: false,
+        title: "Marga's Pure Wild Forest Honey",
+        loc: "Caraga Forest Harvest • Lumina Delivery",
+        unitLabel: "250ml Lapad",
+        unitPrice: 250,
+        altLabel: "750ml Bottle",
+        altPrice: 500,
+        optionChips: ["250ml Lapad", "750ml Bottle"],
+        stock: "14 bottles ready",
+        payments: ["Cash", "GCash", "Maya"],
+        bg: "#fef3c7",
+        photos: [
+          makeSvgSlide("#fef3c7", "Marga's Pure Forest Honey", "100% Raw Wild Harvest • Doorstep Delivery", `<rect x="20" y="18" width="24" height="38" rx="6" fill="#d97706"/><rect x="23" y="11" width="18" height="7" rx="2" fill="#78350f"/><rect x="20" y="30" width="24" height="14" fill="#fef3c7"/>`),
+          makeSvgSlide("#fde68a", "250ml Lapad & 750ml Glass", "Sealed Glass Bottles Ready in Lumina", `<rect x="14" y="24" width="14" height="28" rx="4" fill="#b45309"/><rect x="34" y="14" width="18" height="38" rx="5" fill="#d97706"/>`),
+          makeSvgSlide("#fffbeb", "Thick Golden Consistency", "Direct Caraga Beekeepers & Foragers", `<circle cx="32" cy="32" r="18" fill="#f59e0b"/><circle cx="27" cy="27" r="5" fill="#fef3c7"/>`)
+        ],
+        tiers: [
+          { label: "250ml Lapad Bottle - ₱250", price: 250 },
+          { label: "750ml Large Bottle - ₱500", price: 500 }
+        ]
+      },
+      {
+        id: "tuna-pool",
+        supplierId: "SUP-1001",
+        module: "consumerForm",
+        category: "pool",
+        catLabel: "Seafood Pool",
+        badge: "POOLING OPEN",
+        isPool: true,
+        title: "Sabay Ta Order: Direct-From-Boat Tuna",
+        loc: "Diatagon / Bislig Port -> Lumina Delivery",
+        unitLabel: "Per Kilo (MOQ 1kg)",
+        unitPrice: 320,
+        altLabel: "3-Kilo Family Pack",
+        altPrice: 930,
+        optionChips: ["1 kg Cut", "3 kg Pack"],
+        stock: "Friday 5PM Cutoff",
+        payments: ["GCash", "Cash"],
+        poolNow: 14,
+        poolGoal: 20,
+        bg: "#ffedd5",
+        photos: [
+          makeSvgSlide("#ffedd5", "Direct-From-Boat Yellowfin", "Diatagon & Bislig Port Iced Catch • Delivered", `<path d="M12 32C18 20 36 18 48 28L56 22V42L48 36C36 46 18 44 12 32Z" fill="#ea580c"/><circle cx="21" cy="30" r="2.5" fill="#ffffff"/>`),
+          makeSvgSlide("#fed7aa", "Vacuum / Chilled Kilo Cuts", "1kg Sashimi/Steak Cut or 3kg Family Pack", `<rect x="14" y="22" width="36" height="20" rx="5" fill="#c2410c"/><path d="M18 28H46" stroke="#ffedd5" stroke-width="3"/>`)
+        ],
+        tiers: [
+          { label: "1 kg Fresh Slice (Est. ₱320/kg)", price: 320 },
+          { label: "3 kg Family Share (Est. ₱930)", price: 930 }
+        ]
+      },
+      {
+        id: "bill-errand",
+        supplierId: "SUP-1001",
+        module: "Rides",
+        category: "rides",
+        catLabel: "Rides & Bills",
+        badge: "SABAY TA ERRAND",
+        isPool: false,
+        title: "Batch BCWD Water & ANECO Bill Payment",
+        loc: "Doorstep Receipt Delivery in Lumina",
+        unitLabel: "1 Bill Errand",
+        unitPrice: 35,
+        altLabel: "2 Bills Bundle",
+        altPrice: 60,
+        optionChips: ["1 Bill", "2 Bills Bundle"],
+        stock: "Official receipt delivered",
+        payments: ["Cash", "GCash"],
+        bg: "#dcfce7",
+        photos: [
+          makeSvgSlide("#dcfce7", "BCWD & ANECO Batch Payment", "Skip City Traffic • Receipt Delivered to Door", `<rect x="18" y="12" width="28" height="40" rx="4" fill="#15803d"/><rect x="24" y="20" width="16" height="4" fill="#ffffff"/><rect x="24" y="28" width="12" height="4" fill="#bbf7d0"/><rect x="24" y="36" width="16" height="4" fill="#ffffff"/>`)
+        ],
+        tiers: [
+          { label: "Single Utility Bill Errand - ₱35", price: 35 },
+          { label: "Two Bills (BCWD + ANECO) - ₱60", price: 60 }
+        ]
+      },
+      {
+        id: "xtrail-ride",
+        supplierId: "SUP-1001",
+        module: "Rides",
+        category: "rides",
+        catLabel: "Rides & Bills",
+        badge: "ON-DEMAND",
+        isPool: false,
+        title: "Lumina Subdivision & City Car Ride",
+        loc: "Doorstep Pick-up • Lumina <-> Butuan City",
+        unitLabel: "Gate / Highway",
+        unitPrice: 50,
+        altLabel: "City / Airport",
+        altPrice: 250,
+        optionChips: ["Gate Drop", "City Trip", "Airport"],
+        stock: "Up to 4 pax + cargo",
+        payments: ["Cash", "GCash"],
+        bg: "#f3f4f6",
+        photos: [
+          makeSvgSlide("#f3f4f6", "Air-Conditioned SUV Ride", "Doorstep Pick-up • Up to 4 Passengers", `<rect x="10" y="28" width="44" height="14" rx="4" fill="#1f2937"/><path d="M16 28L22 18H42L48 28H16Z" fill="#374151"/><circle cx="20" cy="43" r="5" fill="#111827"/><circle cx="44" cy="43" r="5" fill="#111827"/>`)
+        ],
+        tiers: [
+          { label: "Lumina Gate / Highway Drop - ₱50", price: 50 },
+          { label: "Butuan City Proper / Mall Trip - ₱250", price: 250 },
+          { label: "Bancasi Airport Transfer - ₱350", price: 350 }
+        ]
+      }
+    ];
+
+    let products = [...DEFAULT_PRODUCTS];
+    let selectedCategory = "all";
+    let activeItem = null;
+    let basket = [];
+    let sheetMode = "item";
+    let inquiryTopic = "";
+
+    // Authenticated Account State ({ userId: "CON-1001" | "SUP-1001", role, name, mobile, blockLot })
+    let currentUser = null;
+
+    // Supplier 3-Photo State & Enforced Aspect Ratio ("4:3" or "1:1")
+    let supplierPhotos = [null, null, null];
+    let supplierAspectRatio = "4:3";
+
+    // Consumer Lightbox State
+    let galleryProduct = null;
+    let galleryIndex = 0;
+
+    function loadCustomListings() {
+      try {
+        const savedListings = JSON.parse(localStorage.getItem("lumina_supplier_listings") || "[]");
+        if (Array.isArray(savedListings) && savedListings.length > 0) {
+          products = [...savedListings, ...DEFAULT_PRODUCTS];
+        }
+      } catch (e) {}
+    }
+
+    function setViewMode(mode) {
+      const body = document.body;
+      const btnPhone = document.getElementById("btnPhoneView");
+      const btnFull = document.getElementById("btnFullView");
+      if (mode === "phone") {
+        body.classList.add("phone-mode");
+        btnPhone.classList.add("active");
+        btnFull.classList.remove("active");
+      } else {
+        body.classList.remove("phone-mode");
+        btnFull.classList.add("active");
+        btnPhone.classList.remove("active");
+      }
+    }
+
+    function switchRole(role) {
+      const buyerView = document.getElementById("buyerView");
+      const supplierView = document.getElementById("supplierView");
+      const roleBuyerBtn = document.getElementById("roleBuyerBtn");
+      const roleSupplierBtn = document.getElementById("roleSupplierBtn");
+      const stickyBar = document.getElementById("stickyBar");
+      const headerBasketBtn = document.getElementById("headerBasketBtn");
+
+      if (role === "buyer") {
+        buyerView.style.display = "block";
+        supplierView.style.display = "none";
+        roleBuyerBtn.classList.add("active");
+        roleSupplierBtn.classList.remove("active", "supplier-active");
+        stickyBar.style.display = "block";
+        headerBasketBtn.style.display = "inline-block";
+      } else {
+        buyerView.style.display = "none";
+        supplierView.style.display = "block";
+        roleBuyerBtn.classList.remove("active");
+        roleSupplierBtn.classList.add("active", "supplier-active");
+        stickyBar.style.display = "none";
+        headerBasketBtn.style.display = "none";
+      }
+    }
+
+    // =========================================================================
+    // AUTHENTICATION & UNIQUE ID SYSTEM (CON-XXXX & SUP-XXXX)
+    // =========================================================================
+    function syncAuthUI() {
+      const accBtn = document.getElementById("neighborAccountBtn");
+      const supTitle = document.getElementById("supBannerIdTitle");
+      const supSub = document.getElementById("supBannerIdSub");
+
+      if (currentUser && currentUser.userId) {
+        accBtn.textContent = currentUser.userId;
+        accBtn.classList.remove("account-verified", "supplier-verified");
+        if (currentUser.role === "Supplier") {
+          accBtn.classList.add("supplier-verified");
+          supTitle.textContent = `Active Supplier ID: ${currentUser.userId} (${currentUser.name})`;
+          supSub.textContent = `Verified Lumina Seller • ${currentUser.blockLot}`;
+        } else {
+          accBtn.classList.add("account-verified");
+          supTitle.textContent = `Signed in as Consumer (${currentUser.userId})`;
+          supSub.textContent = "Want to sell? Register a SUP-ID or post with your details.";
+        }
+
+        // Autofill checkout & supplier forms
+        document.getElementById("custBlock").value = currentUser.blockLot || "";
+        document.getElementById("custPhone").value = currentUser.mobile || "";
+        document.getElementById("custName").value = currentUser.name || "";
+
+        document.getElementById("supBlockLot").value = currentUser.blockLot || "";
+        document.getElementById("supContact").value = currentUser.mobile || "";
+        document.getElementById("supSellerName").value = currentUser.name || "";
+      } else {
+        accBtn.textContent = "Login / ID";
+        accBtn.classList.remove("account-verified", "supplier-verified");
+        supTitle.textContent = "Supplier ID: Not Signed In";
+        supSub.textContent = "Sign in or register to get your permanent SUP-XXXX ID";
+      }
+    }
+
+    function loadSavedAccount() {
+      try {
+        const raw = localStorage.getItem("lumina_auth_user");
+        if (raw) {
+          currentUser = JSON.parse(raw);
+        }
+      } catch (e) {}
+      syncAuthUI();
+    }
+
+    function saveAccountSession(userObj) {
+      currentUser = userObj;
+      try {
+        localStorage.setItem("lumina_auth_user", JSON.stringify(userObj));
+      } catch (e) {}
+      syncAuthUI();
+    }
+
+    function logoutAccount() {
+      currentUser = null;
+      try {
+        localStorage.removeItem("lumina_auth_user");
+      } catch (e) {}
+      syncAuthUI();
+      openAuthSheet();
+      showToast("Signed out.");
+    }
+
+    function switchAuthTab(tab) {
+      const regForm = document.getElementById("registerForm");
+      const logForm = document.getElementById("loginForm");
+      const tabReg = document.getElementById("tabRegisterBtn");
+      const tabLog = document.getElementById("tabLoginBtn");
+
+      if (tab === "register") {
+        regForm.style.display = "block";
+        logForm.style.display = "none";
+        tabReg.classList.add("active");
+        tabLog.classList.remove("active");
+      } else {
+        regForm.style.display = "none";
+        logForm.style.display = "block";
+        tabLog.classList.add("active");
+        tabReg.classList.remove("active");
+      }
+    }
+
+    function openAuthSheet(defaultRole = "") {
+      setSheetPanels("auth");
+      if (currentUser && currentUser.userId) {
+        document.getElementById("stepIndicator").textContent = "Verified Lumina Member";
+        document.getElementById("sheetTitle").textContent = "Your Unique Account ID";
+        document.getElementById("loggedInProfileBox").style.display = "block";
+        document.getElementById("authFormsBox").style.display = "none";
+
+        const cardBox = document.getElementById("activeIdCardBox");
+        cardBox.classList.toggle("supplier-theme", currentUser.role === "Supplier");
+        document.getElementById("profileUserIdBadge").textContent = currentUser.userId;
+        document.getElementById("profileDisplayName").textContent = currentUser.name;
+        document.getElementById("profileDisplayMeta").textContent =
+          `${currentUser.role} • ${currentUser.blockLot} • ${currentUser.mobile}`;
+      } else {
+        document.getElementById("stepIndicator").textContent = "Account & Unique ID";
+        document.getElementById("sheetTitle").textContent = "Sign In or Get Your ID";
+        document.getElementById("loggedInProfileBox").style.display = "none";
+        document.getElementById("authFormsBox").style.display = "block";
+        if (defaultRole) {
+          document.getElementById("regRole").value = defaultRole;
+          document.getElementById("loginRole").value = defaultRole;
+        }
+      }
+      document.getElementById("sheetBackdrop").classList.add("open");
+    }
+
+    async function submitAuthForm(e, action) {
+      e.preventDefault();
+      const isReg = action === "register";
+      const btn = document.getElementById(isReg ? "btnRegisterSubmit" : "btnLoginSubmit");
+      const origText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = isReg ? "Creating ID..." : "Signing In...";
+
+      const payload = isReg
+        ? {
+            action: "register",
+            role: document.getElementById("regRole").value,
+            name: document.getElementById("regName").value.trim(),
+            blockLot: document.getElementById("regBlock").value.trim(),
+            mobile: document.getElementById("regMobile").value.trim(),
+            pin: document.getElementById("regPin").value.trim()
+          }
+        : {
+            action: "login",
+            role: document.getElementById("loginRole").value,
+            mobile: document.getElementById("loginMobile").value.trim(),
+            pin: document.getElementById("loginPin").value.trim()
+          };
+
+      try {
+        // Fallback local ID generator if GAS_ENDPOINT is still placeholder during offline testing
+        if (GAS_ENDPOINT.includes("YOUR_DEPLOYMENT_ID")) {
+          const prefix = payload.role === "Supplier" ? "SUP-" : "CON-";
+          const localId = prefix + String(Math.floor(1002 + Math.random() * 899));
+          saveAccountSession({
+            userId: localId,
+            role: payload.role,
+            name: payload.name || "Lumina Neighbor",
+            mobile: payload.mobile,
+            blockLot: payload.blockLot || "Lumina Homes"
+          });
+          closeSheet();
+          showToast(`Signed in! Your Unique ID is ${localId}`);
+          return;
+        }
+
+        const res = await fetch(GAS_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const result = await res.json();
+
+        if (!result.ok) {
+          showToast(result.error || "Authentication failed.");
+          return;
+        }
+
+        saveAccountSession(result.user);
+        closeSheet();
+        showToast(`Welcome ${result.user.name}! Your ID is ${result.user.userId}`);
+      } catch (err) {
+        showToast("Network error during login. Please try again.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = origText;
+      }
+    }
+
+    // =========================================================================
+    // SUPPLIER 3-IMAGE UPLOAD WITH STRICT ASPECT RATIO CROPPER (4:3 OR 1:1)
+    // =========================================================================
+    function setSupplierRatio(ratio) {
+      supplierAspectRatio = ratio;
+      const grid = document.getElementById("photoUploadGrid");
+      const btn43 = document.getElementById("ratio43Btn");
+      const btn11 = document.getElementById("ratio11Btn");
+      const hint = document.getElementById("ratioHintText");
+
+      if (ratio === "1:1") {
+        grid.classList.add("ratio-1-1");
+        btn11.classList.add("active");
+        btn43.classList.remove("active");
+        hint.textContent = "Auto-crops to 1:1 square ratio (720×720px). Re-upload any slot to re-crop.";
+      } else {
+        grid.classList.remove("ratio-1-1");
+        btn43.classList.add("active");
+        btn11.classList.remove("active");
+        hint.textContent = "Auto-crops to 4:3 landscape ratio (800×600px) so product cards stay uniform.";
+      }
+    }
+
+    function triggerPhotoInput(slotIndex) {
+      document.getElementById(`photoInput${slotIndex}`).click();
+    }
+
+    function cropAndCompressToRatio(file, ratioMode = "4:3", quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const targetRatio = ratioMode === "1:1" ? 1 : (4 / 3);
+            const targetWidth = ratioMode === "1:1" ? 720 : 800;
+            const targetHeight = ratioMode === "1:1" ? 720 : 600;
+
+            const srcRatio = img.width / img.height;
+            let sx = 0, sy = 0, sWidth = img.width, sHeight = img.height;
+
+            if (srcRatio > targetRatio) {
+              sWidth = img.height * targetRatio;
+              sx = (img.width - sWidth) / 2;
+            } else if (srcRatio < targetRatio) {
+              sHeight = img.width / targetRatio;
+              sy = (img.height - sHeight) / 2;
+            }
+
+            const canvas = document.createElement("canvas");
+            canvas.width = targetWidth;
+            canvas.height = targetHeight;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, sx, sy, sWidth, sHeight, 0, 0, targetWidth, targetHeight);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handlePhotoUpload(slotIndex, event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      try {
+        const croppedDataUrl = await cropAndCompressToRatio(file, supplierAspectRatio);
+        supplierPhotos[slotIndex] = croppedDataUrl;
+        renderPhotoSlot(slotIndex);
+      } catch (err) {
+        showToast("Could not process image. Please try another photo.");
+      }
+    }
+
+    function removeSupplierPhoto(slotIndex, event) {
+      event.stopPropagation();
+      supplierPhotos[slotIndex] = null;
+      document.getElementById(`photoInput${slotIndex}`).value = "";
+      renderPhotoSlot(slotIndex);
+    }
+
+    function renderPhotoSlot(slotIndex) {
+      const box = document.getElementById(`slotBox${slotIndex}`);
+      const labels = ["Main Cover", "Angle / Pack", "Size / Detail"];
+      const dataUrl = supplierPhotos[slotIndex];
+
+      if (dataUrl) {
+        box.classList.add("has-img");
+        box.innerHTML = `
+          <input type="file" id="photoInput${slotIndex}" accept="image/*" onchange="handlePhotoUpload(${slotIndex}, event)" />
+          <img src="${dataUrl}" class="slot-preview-img" alt="Upload ${slotIndex + 1}" />
+          <span class="slot-badge">${supplierAspectRatio} • #${slotIndex + 1}</span>
+          <button type="button" class="slot-remove-btn" onclick="removeSupplierPhoto(${slotIndex}, event)">&times;</button>
+        `;
+      } else {
+        box.classList.remove("has-img");
+        box.innerHTML = `
+          <input type="file" id="photoInput${slotIndex}" accept="image/*" onchange="handlePhotoUpload(${slotIndex}, event)" />
+          <div class="slot-plus">+</div>
+          <div class="slot-label">Photo ${slotIndex + 1}<br/>${labels[slotIndex]}</div>
+        `;
+      }
+    }
+
+    function resetSupplierPhotoSlots() {
+      supplierPhotos = [null, null, null];
+      [0, 1, 2].forEach(renderPhotoSlot);
+    }
+
+    // =========================================================================
+    // SUPPLIER SIZES & PACK OPTIONS BUILDER
+    // =========================================================================
+    function addSupplierVariantRow(labelVal = "", priceVal = "") {
+      const container = document.getElementById("supplierVariantRows");
+      const row = document.createElement("div");
+      row.className = "variant-row";
+      row.innerHTML = `
+        <input type="text" class="var-label-input" placeholder="e.g. XL — 1 Tray (30 pcs)" value="${labelVal}" required />
+        <input type="number" class="var-price-input" min="1" placeholder="₱ Price" value="${priceVal}" required />
+        <button type="button" class="del-var-btn" onclick="removeSupplierVariantRow(this)">&times;</button>
+      `;
+      container.appendChild(row);
+    }
+
+    function removeSupplierVariantRow(btn) {
+      const container = document.getElementById("supplierVariantRows");
+      if (container.children.length <= 1) {
+        showToast("At least 1 size or pack option is required.");
+        return;
+      }
+      btn.parentElement.remove();
+    }
+
+    function initDefaultSupplierVariants() {
+      const container = document.getElementById("supplierVariantRows");
+      container.innerHTML = "";
+      addSupplierVariantRow("Single Order / Regular", "");
+      addSupplierVariantRow("Family Bundle / 1 Tray", "");
+    }
+
+    function applyEggPreset() {
+      const container = document.getElementById("supplierVariantRows");
+      container.innerHTML = "";
+      const eggPresets = [
+        ["XL — 1 Tray (30 Eggs)", "280"],
+        ["XL — Half Tray (15 Eggs)", "145"],
+        ["L — 1 Tray (30 Eggs)", "265"],
+        ["L — Half Tray (15 Eggs)", "135"],
+        ["M — 1 Tray (30 Eggs)", "250"],
+        ["M — Half Tray (15 Eggs)", "125"],
+        ["S — 1 Tray (30 Eggs)", "235"],
+        ["S — Half Tray (15 Eggs)", "120"]
+      ];
+      eggPresets.forEach(([lbl, prc]) => addSupplierVariantRow(lbl, prc));
+      showToast("Loaded XL, L, M, S (1 Tray & Half Tray) options.");
+    }
+
+    // =========================================================================
+    // CONSUMER CARD RENDERING & 3-PHOTO EXPLORER LIGHTBOX
+    // =========================================================================
+    function swapCardCover(productId, photoIndex, thumbEl) {
+      const product = products.find(p => p.id === productId);
+      if (!product || !product.photos[photoIndex]) return;
+
+      const coverImg = document.getElementById(`coverImg-${productId}`);
+      const counterBadge = document.getElementById(`photoBadge-${productId}`);
+      if (coverImg) coverImg.src = product.photos[photoIndex];
+      if (counterBadge) counterBadge.textContent = `${photoIndex + 1}/${product.photos.length} Photos • Zoom`;
+
+      const parent = thumbEl.parentElement;
+      if (parent) {
+        parent.querySelectorAll(".card-thumb-btn").forEach(btn => btn.classList.remove("active"));
+        thumbEl.classList.add("active");
+      }
+    }
+
+    function openGallery(productId, startIndex = 0) {
+      const product = products.find(p => p.id === productId);
+      if (!product || !product.photos || product.photos.length === 0) return;
+
+      galleryProduct = product;
+      galleryIndex = startIndex;
+
+      document.getElementById("galleryTitle").textContent = product.title;
+      const orderBtn = document.getElementById("galleryOrderBtn");
+      orderBtn.onclick = () => {
+        closeGallery();
+        openItemSheet(product.id);
+      };
+
+      renderGalleryFrame();
+      document.getElementById("galleryBackdrop").classList.add("open");
+    }
+
+    function renderGalleryFrame() {
+      if (!galleryProduct) return;
+      const photos = galleryProduct.photos;
+      document.getElementById("galleryMainImg").src = photos[galleryIndex];
+      document.getElementById("galleryCounter").textContent = `Photo ${galleryIndex + 1} of ${photos.length}`;
+
+      document.getElementById("galPrevBtn").style.display = photos.length > 1 ? "block" : "none";
+      document.getElementById("galNextBtn").style.display = photos.length > 1 ? "block" : "none";
+
+      document.getElementById("galleryThumbsRow").innerHTML = photos.map((src, i) => `
+        <div class="gallery-thumb ${i === galleryIndex ? "active" : ""}" onclick="jumpGallery(${i})">
+          <img src="${src}" alt="Thumb ${i + 1}" />
+        </div>
+      `).join("");
+    }
+
+    function stepGallery(delta) {
+      if (!galleryProduct) return;
+      const len = galleryProduct.photos.length;
+      galleryIndex = (galleryIndex + delta + len) % len;
+      renderGalleryFrame();
+    }
+
+    function jumpGallery(idx) {
+      galleryIndex = idx;
+      renderGalleryFrame();
+    }
+
+    function closeGallery() {
+      document.getElementById("galleryBackdrop").classList.remove("open");
+    }
+
+    function renderFeed() {
+      const grid = document.getElementById("cardGrid");
+      const q = document.getElementById("searchBox").value.trim().toLowerCase();
+
+      const items = products.filter(p => {
+        const okCat = selectedCategory === "all" || p.category === selectedCategory;
+        const okText = !q ||
+          p.title.toLowerCase().includes(q) ||
+          p.catLabel.toLowerCase().includes(q) ||
+          p.loc.toLowerCase().includes(q) ||
+          (p.supplierId && p.supplierId.toLowerCase().includes(q)) ||
+          (p.tiers && p.tiers.some(t => t.label.toLowerCase().includes(q)));
+        return okCat && okText;
+      });
+
+      document.getElementById("listingCount").textContent = `${items.length} item${items.length === 1 ? "" : "s"}`;
+
+      grid.innerHTML = items.map(p => {
+        const photos = p.photos || [];
+        const coverSrc = photos[0] || "";
+        const multiPhotoStrip = photos.length > 1
+          ? `<div class="card-thumb-strip">
+               ${photos.slice(0, 3).map((src, i) => `
+                 <button type="button" class="card-thumb-btn ${i === 0 ? "active" : ""}" onclick="swapCardCover('${p.id}', ${i}, this)">
+                   <img src="${src}" alt="${p.title} view ${i + 1}" />
+                 </button>
+               `).join("")}
+             </div>`
+          : "";
+
+        const optionPillsHtml = (p.optionChips && p.optionChips.length > 0)
+          ? `<div class="variant-pills">${p.optionChips.map(c => `<span class="variant-pill">${c}</span>`).join("")}</div>`
+          : "";
+
+        const poolBar = p.poolGoal
+          ? `<div class="moq-box">
+               <div class="moq-top">
+                 <span>Pool: ${p.poolNow}/${p.poolGoal} kg</span>
+                 <span>${p.poolGoal - p.poolNow} kg left</span>
+               </div>
+               <div class="moq-bar"><div class="moq-fill" style="width:${Math.round((p.poolNow / p.poolGoal) * 100)}%"></div></div>
+             </div>`
+          : "";
+
+        return `
+          <article class="item-card">
+            <div>
+              <div class="visual-header" style="background:${p.bg || "#f3f4f6"};" onclick="openGallery('${p.id}', 0)">
+                <img id="coverImg-${p.id}" class="cover-photo" src="${coverSrc}" alt="${p.title}" />
+                <span class="badge-status ${p.isPool ? "pool" : ""}">${p.badge}</span>
+                <span class="badge-delivery">FOR DELIVERY</span>
+                <span class="badge-photos" id="photoBadge-${p.id}">1/${photos.length} Photo${photos.length > 1 ? "s" : ""} • Explore</span>
+                <span class="badge-cat">${p.catLabel}</span>
+              </div>
+              ${multiPhotoStrip}
+              <div class="card-content">
+                <div>
+                  <div class="item-name">${p.title}</div>
+                  <div class="item-loc">${p.loc}</div>
+                  ${p.supplierId ? `<span class="supplier-id-chip">Seller ID: ${p.supplierId}</span>` : ""}
+                </div>
+                ${optionPillsHtml}
+                <div class="tier-matrix">
+                  <div class="tier-cell">
+                    <span>${p.unitLabel}</span>
+                    <strong>₱${p.unitPrice}</strong>
+                  </div>
+                  <div class="tier-cell alt">
+                    <span>${p.altLabel}</span>
+                    <strong>₱${p.altPrice}</strong>
+                  </div>
+                </div>
+                ${poolBar}
+                <div class="card-meta">
+                  <span>${p.stock}</span>
+                  <div class="pay-tags">${p.payments.map(m => `<span class="pay-tag">${m}</span>`).join("")}</div>
+                </div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <button class="btn-primary" onclick="openItemSheet('${p.id}')">+ Add / Order</button>
+              <button class="btn-secondary" onclick="openUtilitySheet('inquiry', '${p.id}')">Ask</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function selectCat(cat, el) {
+      selectedCategory = cat;
+      document.querySelectorAll(".cat-tab").forEach(t => t.classList.remove("active"));
+      el.classList.add("active");
+      renderFeed();
+    }
+
+    function syncBasketUI() {
+      const totalQty = basket.reduce((sum, item) => sum + item.qty, 0);
+      const totalPesos = basket.reduce((sum, item) => sum + item.subtotal, 0);
+
+      document.getElementById("cartCount").textContent = totalQty;
+      const headerBtn = document.getElementById("headerBasketBtn");
+      const stickyBar = document.getElementById("stickyBar");
+      const defaultRow = document.getElementById("stickyDefaultRow");
+      const basketRow = document.getElementById("stickyBasketRow");
+
+      if (totalQty > 0) {
+        headerBtn.classList.add("has-items");
+        stickyBar.classList.add("basket-active");
+        defaultRow.style.display = "none";
+        basketRow.style.display = "flex";
+        document.getElementById("stickyBasketSummary").textContent =
+          `${totalQty} Delivery Item${totalQty > 1 ? "s" : ""} • ₱${totalPesos.toLocaleString()}`;
+      } else {
+        headerBtn.classList.remove("has-items");
+        stickyBar.classList.remove("basket-active");
+        defaultRow.style.display = "flex";
+        basketRow.style.display = "none";
+      }
+    }
+
+    function setSheetPanels(view) {
+      document.getElementById("itemConfigurator").style.display = view === "item" ? "block" : "none";
+      document.getElementById("decisionPrompt").style.display = view === "decision" ? "block" : "none";
+      document.getElementById("checkoutContainer").style.display = view === "checkout" ? "block" : "none";
+      document.getElementById("authContainer").style.display = view === "auth" ? "block" : "none";
+    }
+
+    function openItemSheet(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      sheetMode = "item";
+      activeItem = p;
+
+      document.getElementById("stepIndicator").textContent = "Step 1 • Select Size / Pack & Quantity";
+      document.getElementById("sheetTitle").textContent = p.title;
+      setSheetPanels("item");
+
+      const sel = document.getElementById("tierSelect");
+      sel.innerHTML = p.tiers.map((t, i) => `<option value="${i}" data-price="${t.price}" data-label="${t.label}">${t.label}</option>`).join("");
+      document.getElementById("qtyInput").value = 1;
+
+      updateSheetPrice();
+      document.getElementById("sheetBackdrop").classList.add("open");
+    }
+
+    function changeQty(delta) {
+      const input = document.getElementById("qtyInput");
+      const next = Math.max(1, Math.min(50, Number(input.value || 1) + delta));
+      input.value = next;
+      updateSheetPrice();
+    }
+
+    function buildEditableBasketHtml() {
+      return basket.map((b, idx) => {
+        const product = products.find(p => p.id === b.productId);
+        const variantControl = product && product.tiers.length > 1
+          ? `<select class="variant-mini-select" onchange="updateBasketVariant(${idx}, this.value)">
+              ${product.tiers.map((t, tIdx) => `<option value="${tIdx}" ${t.label === b.variant ? "selected" : ""}>${t.label}</option>`).join("")}
+            </select>`
+          : `<div style="font-size:11px;color:#6b7280;margin-bottom:6px;">${b.variant}</div>`;
+
+        return `
+          <div class="cart-line">
+            <div class="cart-line-top">
+              <div class="cart-line-title">${b.title}</div>
+              <div class="cart-line-subtotal">₱${b.subtotal.toLocaleString()}</div>
+            </div>
+            ${variantControl}
+            <div class="cart-line-controls">
+              <div class="mini-stepper">
+                <button type="button" class="mini-qty-btn" onclick="updateBasketQty(${idx}, -1)">&minus;</button>
+                <span class="mini-qty-num">${b.qty}</span>
+                <button type="button" class="mini-qty-btn" onclick="updateBasketQty(${idx}, 1)">+</button>
+              </div>
+              <button type="button" class="remove-btn" onclick="removeBasketItem(${idx})">Remove</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function refreshAllBasketViews() {
+      syncBasketUI();
+      if (basket.length === 0) {
+        closeSheet();
+        showToast("Basket cleared.");
+        return;
+      }
+      const totalPesos = basket.reduce((sum, item) => sum + item.subtotal, 0);
+      const html = buildEditableBasketHtml();
+
+      document.getElementById("decisionBasketList").innerHTML = html;
+      document.getElementById("decisionTotalAmount").textContent = `₱${totalPesos.toLocaleString()}`;
+
+      document.getElementById("basketList").innerHTML = html;
+      document.getElementById("sheetTotal").textContent = `₱${totalPesos.toLocaleString()}`;
+    }
+
+    function updateBasketQty(index, delta) {
+      const item = basket[index];
+      if (!item) return;
+      const nextQty = item.qty + delta;
+      if (nextQty <= 0) {
+        removeBasketItem(index);
+        return;
+      }
+      item.qty = Math.min(50, nextQty);
+      item.subtotal = item.qty * item.unitPrice;
+      refreshAllBasketViews();
+    }
+
+    function updateBasketVariant(index, tierIndex) {
+      const item = basket[index];
+      if (!item) return;
+      const product = products.find(p => p.id === item.productId);
+      const tier = product && product.tiers[Number(tierIndex)];
+      if (!tier) return;
+
+      item.variant = tier.label;
+      item.unitPrice = tier.price;
+      item.subtotal = item.qty * tier.price;
+      refreshAllBasketViews();
+    }
+
+    function removeBasketItem(index) {
+      basket.splice(index, 1);
+      refreshAllBasketViews();
+    }
+
+    function clearBasket() {
+      basket = [];
+      refreshAllBasketViews();
+    }
+
+    function addCurrentToBasket() {
+      if (!activeItem) return;
+      const sel = document.getElementById("tierSelect");
+      const opt = sel.options[sel.selectedIndex];
+      const qty = Math.max(1, Number(document.getElementById("qtyInput").value || 1));
+      const price = Number(opt.getAttribute("data-price"));
+      const label = opt.getAttribute("data-label");
+
+      const existing = basket.find(b => b.productId === activeItem.id && b.variant === label);
+      if (existing) {
+        existing.qty += qty;
+        existing.subtotal = existing.qty * price;
+      } else {
+        basket.push({
+          productId: activeItem.id,
+          supplierId: activeItem.supplierId || "SUP-1001",
+          module: activeItem.module,
+          category: activeItem.category,
+          title: activeItem.title,
+          variant: label,
+          unitPrice: price,
+          qty,
+          subtotal: price * qty
+        });
+      }
+
+      refreshAllBasketViews();
+      document.getElementById("stepIndicator").textContent = "Delivery Order Summary";
+      document.getElementById("sheetTitle").textContent = `Added ${qty}× ${activeItem.title}`;
+      setSheetPanels("decision");
+    }
+
+    function orderMoreItems() {
+      closeSheet();
+      showToast("Pick your next item — your delivery summary is saved below.");
+    }
+
+    function openCartSheet() {
+      if (basket.length === 0) {
+        showToast("Your basket is empty. Tap '+ Add / Order' on any item first.");
+        return;
+      }
+      sheetMode = "basket";
+      activeItem = null;
+
+      const idLabel = currentUser ? ` • ${currentUser.userId}` : " • Guest";
+      document.getElementById("stepIndicator").textContent = `Final Step • Doorstep Delivery${idLabel}`;
+      document.getElementById("sheetTitle").textContent = "Submit Delivery Order";
+      setSheetPanels("checkout");
+
+      document.getElementById("basketSection").style.display = "block";
+      document.getElementById("totalBox").style.display = "flex";
+      document.getElementById("paymentFieldWrap").style.display = "block";
+      document.getElementById("namePayRow").style.gridTemplateColumns = "1fr 1fr";
+      document.getElementById("submitOrderBtn").textContent = "Confirm & Submit Delivery Order";
+
+      const hasRide = basket.some(b => b.category === "rides");
+      document.getElementById("extraNoteField").style.display = hasRide ? "block" : "none";
+      document.getElementById("extraNoteLabel").textContent = "Pickup Time / Trip or Delivery Notes";
+
+      refreshAllBasketViews();
+      document.getElementById("sheetBackdrop").classList.add("open");
+    }
+
+    function openUtilitySheet(type, productId = "") {
+      sheetMode = type;
+      activeItem = null;
+      setSheetPanels("checkout");
+
+      document.getElementById("basketSection").style.display = "none";
+      document.getElementById("totalBox").style.display = "none";
+      document.getElementById("paymentFieldWrap").style.display = "none";
+      document.getElementById("namePayRow").style.gridTemplateColumns = "1fr";
+      document.getElementById("extraNoteField").style.display = "block";
+      document.getElementById("extraNoteInput").value = "";
+
+      const product = products.find(p => p.id === productId);
+      inquiryTopic = product ? product.title : "General Inquiry";
+      document.getElementById("stepIndicator").textContent = "Web Question • Direct to Seller";
+      document.getElementById("sheetTitle").textContent = `Ask About: ${inquiryTopic}`;
+      document.getElementById("extraNoteLabel").textContent = "Your Question *";
+      document.getElementById("extraNoteInput").placeholder = "Ask about available sizes, stock, or delivery time...";
+      document.getElementById("submitOrderBtn").textContent = "Send Question";
+
+      document.getElementById("sheetBackdrop").classList.add("open");
+    }
+
+    function updateSheetPrice() {
+      if (!activeItem) return;
+      const sel = document.getElementById("tierSelect");
+      const opt = sel.options[sel.selectedIndex];
+      const price = Number(opt.getAttribute("data-price") || 0);
+      const qty = Math.max(1, Number(document.getElementById("qtyInput").value || 1));
+      const total = price * qty;
+
+      document.getElementById("btnAddBasket").textContent = `+ Add to Basket (₱${total.toLocaleString()})`;
+    }
+
+    function closeSheet() {
+      document.getElementById("sheetBackdrop").classList.remove("open");
+    }
+
+    function handleBackdrop(e) {
+      if (e.target.id === "sheetBackdrop") closeSheet();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toastBox");
+      t.textContent = msg;
+      t.style.display = "block";
+      setTimeout(() => { t.style.display = "none"; }, 3800);
+    }
+
+    async function submitToBackend(e) {
+      e.preventDefault();
+      const block = document.getElementById("custBlock").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const name = document.getElementById("custName").value.trim();
+
+      const btn = document.getElementById("submitOrderBtn");
+      const originalText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "Submitting...";
+
+      let itemsPayload = [];
+      let totalAmount = 0;
+      let moduleRoute = "consumerForm";
+
+      if (sheetMode === "basket") {
+        itemsPayload = basket;
+        totalAmount = basket.reduce((acc, x) => acc + x.subtotal, 0);
+        moduleRoute = basket.length === 1 ? basket[0].module : "consumerForm";
+      } else {
+        moduleRoute = "Inquiry";
+        itemsPayload = [{ title: inquiryTopic, details: document.getElementById("extraNoteInput").value.trim() }];
+      }
+
+      const consumerIdTag = (currentUser && currentUser.userId) ? currentUser.userId : "GUEST";
+
+      const payload = {
+        timestamp: new Date().toISOString(),
+        userId: consumerIdTag,
+        role: "Buyer",
+        fulfillment: "Doorstep Delivery",
+        module: moduleRoute,
+        items: itemsPayload,
+        totalAmount,
+        paymentMethod: sheetMode === "basket" ? document.getElementById("payMethod").value : "N/A",
+        blockLot: block,
+        customerName: name,
+        contact: phone,
+        notes: document.getElementById("extraNoteInput").value.trim()
+      };
+
+      try {
+        await fetch(GAS_ENDPOINT, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        if (sheetMode === "basket") {
+          basket = [];
+          syncBasketUI();
+          showToast(`Order Submitted (${consumerIdTag})! Watch for rider confirmation.`);
+        } else {
+          showToast("Question sent! We received your message.");
+        }
+        closeSheet();
+      } catch (err) {
+        showToast("Connection error. Please check your internet and try again.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = originalText;
+      }
+    }
+
+    async function submitSupplierListing(e) {
+      e.preventDefault();
+      const uploadedPhotos = supplierPhotos.filter(Boolean);
+      if (uploadedPhotos.length === 0) {
+        showToast("Please upload at least 1 product photo (up to 3) so buyers can inspect it.");
+        return;
+      }
+
+      const variantRows = Array.from(document.querySelectorAll("#supplierVariantRows .variant-row"));
+      const parsedTiers = variantRows.map(row => {
+        const lbl = row.querySelector(".var-label-input").value.trim();
+        const prc = Number(row.querySelector(".var-price-input").value || 0);
+        return {
+          rawLabel: lbl,
+          label: `${lbl} - ₱${prc}`,
+          price: prc
+        };
+      }).filter(t => t.rawLabel && t.price > 0);
+
+      if (parsedTiers.length === 0) {
+        showToast("Please enter at least 1 size or pack option with a valid price.");
+        return;
+      }
+
+      const block = document.getElementById("supBlockLot").value.trim();
+      const phone = document.getElementById("supContact").value.trim();
+      const name = document.getElementById("supSellerName").value.trim();
+
+      const btn = document.getElementById("supSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "Uploading Photos & Publishing...";
+
+      const itemTitle = document.getElementById("supItemName").value.trim();
+      const catCode = document.getElementById("supCategory").value;
+      const catNames = {
+        pantry: "Honey, Eggs & Food",
+        pool: "Fresh Produce / Seafood",
+        water: "Water & Beverages",
+        rides: "Home & Services"
+      };
+      const stock = document.getElementById("supStock").value.trim();
+      const paymentText = document.getElementById("supPayment").value;
+      const notes = document.getElementById("supNotes").value.trim();
+
+      const supplierIdTag = (currentUser && currentUser.role === "Supplier")
+        ? currentUser.userId
+        : (currentUser && currentUser.userId ? currentUser.userId : "SUP-NEW");
+
+      const firstTier = parsedTiers[0];
+      const lastTier = parsedTiers[parsedTiers.length - 1];
+      const optionChips = parsedTiers.slice(0, 6).map(t => t.rawLabel);
+
+      const newCatalogCard = {
+        id: "sup-" + Date.now(),
+        supplierId: supplierIdTag,
+        module: "consumerForm",
+        category: catCode,
+        catLabel: catNames[catCode] || "Neighbor Paninda",
+        badge: "NEIGHBOR LISTING",
+        isPool: false,
+        title: itemTitle,
+        loc: `Seller: ${name} (${block}) • Delivery`,
+        unitLabel: firstTier.rawLabel,
+        unitPrice: firstTier.price,
+        altLabel: parsedTiers.length > 1 ? lastTier.rawLabel : "Delivery",
+        altPrice: parsedTiers.length > 1 ? lastTier.price : firstTier.price,
+        optionChips,
+        stock,
+        payments: paymentText === "Cash & GCash" ? ["Cash", "GCash"] : [paymentText.replace(" Only", "")],
+        bg: "#f3f4f6",
+        photos: uploadedPhotos,
+        tiers: parsedTiers.map(t => ({ label: t.label, price: t.price }))
+      };
+
+      const payload = {
+        timestamp: new Date().toISOString(),
+        userId: supplierIdTag,
+        role: "Supplier",
+        fulfillment: "Doorstep Delivery",
+        aspectRatio: supplierAspectRatio,
+        module: "Inquiry",
+        items: [
+          {
+            title: `NEW DELIVERY LISTING: ${itemTitle}`,
+            supplierId: supplierIdTag,
+            category: catNames[catCode],
+            options: parsedTiers.map(t => t.label),
+            stock,
+            photoCount: uploadedPhotos.length
+          }
+        ],
+        images: uploadedPhotos,
+        totalAmount: 0,
+        paymentMethod: paymentText,
+        blockLot: block,
+        customerName: name,
+        contact: phone,
+        notes: `Seller ID: ${supplierIdTag} | Delivery Only | Options: ${parsedTiers.map(t => t.label).join(", ")} | Stock: ${stock} | Note: ${notes}`
+      };
+
+      try {
+        await fetch(GAS_ENDPOINT, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        const existingCustom = JSON.parse(localStorage.getItem("lumina_supplier_listings") || "[]");
+        existingCustom.unshift(newCatalogCard);
+        localStorage.setItem("lumina_supplier_listings", JSON.stringify(existingCustom.slice(0, 12)));
+        products = [newCatalogCard, ...products];
+
+        document.getElementById("supplierForm").reset();
+        resetSupplierPhotoSlots();
+        initDefaultSupplierVariants();
+        syncAuthUI();
+        renderFeed();
+        switchRole("buyer");
+        showToast(`Published under ${supplierIdTag}! Your listing is now live.`);
+      } catch (err) {
+        showToast("Connection error. Please try again.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Publish Delivery Listing";
+      }
+    }
+
+    initDefaultSupplierVariants();
+    loadCustomListings();
+    loadSavedAccount();
+    renderFeed();
+    syncBasketUI();
+  </script>
+</body>
+</html>
